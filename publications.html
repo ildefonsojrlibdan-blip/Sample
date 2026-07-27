@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publications | Tboli East District RUP</title>
+<meta name="description" content="Completed research, policy briefs, conference proceedings and infographics from Tboli East District.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B1414'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-nav"></div>
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Publications</div>
+    <h1>Publications</h1>
+    <p>Completed research, adopted policy briefs and dissemination outputs from Tboli East District.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="tablist">
+      <button class="tab active" data-t="completed" role="tab">Completed Research</button>
+      <button class="tab" data-t="briefs" role="tab">Policy Briefs</button>
+      <button class="tab" data-t="proceedings" role="tab">Conference Proceedings</button>
+      <button class="tab" data-t="articles" role="tab">Published Articles</button>
+      <button class="tab" data-t="infographics" role="tab">Infographics</button>
+      <button class="tab" data-t="books" role="tab">Books</button>
+    </div>
+
+    <div class="tab-panel active" data-p="completed">
+      <div class="flex between items-center wrap-f gap2 mb2">
+        <p class="mb0 small muted"><strong id="cCount"></strong> completed studies held in full text.</p>
+        <button class="btn btn-ghost btn-sm" id="expBib">Export bibliography (CSV)</button>
+      </div>
+      <div id="completed"></div>
+    </div>
+
+    <div class="tab-panel" data-p="briefs">
+      <div class="notice mb2">
+        <strong>Policy briefs</strong> translate a completed study into a decision-ready recommendation. Each brief below names the specific policy it developed — all five are held in the district's "Utilized and Adopted Action Research" Drive folder.
+      </div>
+      <div id="briefs"></div>
+    </div>
+
+    <div class="tab-panel" data-p="proceedings">
+      <div class="grid g2" id="proceedings"></div>
+    </div>
+
+    <div class="tab-panel" data-p="articles">
+      <div class="empty-state card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+        <h3>No journal articles recorded yet</h3>
+        <p class="mx-auto" style="max-width:52ch">No externally published journal articles are currently listed in the synced Drive folders. When a district study is accepted for publication, the administrator adds the citation and DOI here through the admin portal.</p>
+        <p class="small muted">Several repository studies are strong publication candidates — the BERF 2025 utilization study in particular, which addresses a documented regional gap.</p>
+        <a class="btn btn-ghost btn-sm" href="admin.html">Record a publication</a>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-p="infographics">
+      <div class="notice mb2">Auto-generated visual summaries. Each card renders live from repository data and can be printed or screenshotted for LAC sessions and school bulletin boards.</div>
+      <div class="grid g2" id="infographics"></div>
+    </div>
+
+    <div class="tab-panel" data-p="books">
+      <div class="empty-state card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V5a2 2 0 012-2h12a2 2 0 012 2v12"/></svg>
+        <h3>No books or compendia yet</h3>
+        <p class="mx-auto" style="max-width:52ch">A district research compendium collecting the completed studies of SY 2024–2026 is a natural next output. When produced, it will be listed here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const esc=RUP.esc;
+
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false')});
+    t.classList.add('active'); t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.dataset.p===t.dataset.t));
+  }));
+
+  document.getElementById('cCount').textContent=RESEARCH.length;
+  const byYear={}; RESEARCH.forEach(r=>(byYear[r.year]=byYear[r.year]||[]).push(r));
+  document.getElementById('completed').innerHTML=Object.keys(byYear).sort((a,b)=>b-a).map(y=>`
+    <h2 style="font-size:1.3rem;margin-top:2rem">${y} <span class="muted small" style="font-weight:400">(${byYear[y].length})</span></h2>
+    ${byYear[y].map(r=>`<article class="research-item">
+      <div class="flex gap1 wrap-f mb1">
+        <span class="chip ${AGENDA[r.agenda].chip}">${esc(AGENDA[r.agenda].name)}</span>
+        <span class="chip chip-neutral">${esc(r.type)}</span>
+      </div>
+      <h3><a href="research.html?id=${r.id}">${esc(r.title)}</a></h3>
+      <p class="small" style="background:var(--surface-2);padding:.7rem .9rem;border-radius:8px;border:1px solid var(--border)">${esc(citationFor(r))}</p>
+      <div class="ri-foot">
+        <span class="small muted">${esc(r.design)}</span>
+        <span class="ri-actions">
+          <button class="btn btn-ghost btn-sm" data-cite="${r.id}">Copy citation</button>
+          <a class="btn btn-primary btn-sm" href="${driveDownload(r.driveId)}" target="_blank" rel="noopener">Download</a>
+        </span>
+      </div>
+    </article>`).join('')}`).join('');
+  document.querySelectorAll('[data-cite]').forEach(b=>b.addEventListener('click',()=>{
+    const r=RESEARCH.find(x=>x.id===b.dataset.cite);
+    navigator.clipboard?.writeText(citationFor(r));
+    const t=b.textContent; b.textContent='Copied ✓'; setTimeout(()=>b.textContent=t,1600);
+  }));
+
+  document.getElementById('briefs').innerHTML=POLICY_BRIEFS.map(b=>{
+    const r=RESEARCH.find(x=>x.id===b.linked);
+    return `<article class="research-item">
+      <div class="flex gap1 wrap-f mb1">
+        <span class="chip ${AGENDA[b.agenda].chip}">${esc(AGENDA[b.agenda].name)}</span>
+        <span class="chip chip-neutral">Policy Brief</span>
+      </div>
+      <h3>${esc(b.title)}</h3>
+      <div class="notice mb1"><strong>Policy developed:</strong> ${esc(b.policy)}</div>
+      <div class="ri-foot">
+        <span class="small muted">${r?`Based on <a href="research.html?id=${r.id}">${esc(r.id)}</a>`:''}</span>
+        <span class="ri-actions">
+          <a class="btn btn-ghost btn-sm" href="${driveView(b.driveId)}" target="_blank" rel="noopener">View</a>
+          <a class="btn btn-primary btn-sm" href="${driveDownload(b.driveId)}" target="_blank" rel="noopener">Download</a>
+        </span>
+      </div>
+    </article>`;
+  }).join('');
+
+  const pres=RESEARCH.filter(r=>r.presentation);
+  document.getElementById('proceedings').innerHTML=pres.length?pres.map(r=>`
+    <div class="card card-hover">
+      <span class="chip ${AGENDA[r.agenda].chip}">${esc(AGENDA[r.agenda].name)}</span>
+      <h3 class="mt1" style="font-size:1.05rem">${esc(r.title)}</h3>
+      <p class="small muted">${esc(r.authors.join(' · '))}</p>
+      <p class="small"><strong>Presented at:</strong> ${esc(r.presentation)}</p>
+      <a class="btn btn-ghost btn-sm" href="research.html?id=${r.id}">Full record</a>
+    </div>`).join('')
+    :`<div class="empty-state card"><h3>Proceedings to be encoded</h3></div>`;
+
+  /* auto infographics */
+  const ag={}; RESEARCH.forEach(r=>ag[r.agenda]=(ag[r.agenda]||0)+1);
+  const totalAR=SCHOOLS.reduce((a,s)=>a+s.completed,0);
+  const totalAIP=SCHOOLS.reduce((a,s)=>a+s.aip,0);
+  document.getElementById('infographics').innerHTML=`
+    <div class="card pattern-fade" style="background:linear-gradient(140deg,var(--maroon-deep),var(--maroon));color:#fff;border:0">
+      <span class="eyebrow" style="color:var(--gold-light)">Infographic 01</span>
+      <h3 style="color:#fff">The utilization gap</h3>
+      <div class="flex gap2 wrap-f mt2" style="align-items:flex-end">
+        <div><div style="font-family:var(--font-display);font-size:3.4rem;font-weight:800;color:var(--gold-light);line-height:1">${totalAR}</div><span class="small" style="color:#EBDDCA">completed studies</span></div>
+        <div style="font-size:2rem;color:var(--gold)">→</div>
+        <div><div style="font-family:var(--font-display);font-size:3.4rem;font-weight:800;color:#fff;line-height:1">${totalAIP}</div><span class="small" style="color:#EBDDCA">reached an AIP</span></div>
+      </div>
+      <p class="small mt2 mb0" style="color:#EBDDCA">Only ${Math.round(totalAIP/totalAR*100)}% of completed action research was integrated into school planning before this portal. Source: BERF 2025.</p>
+    </div>
+    <div class="card">
+      <span class="eyebrow">Infographic 02</span>
+      <h3>Research by BERA theme</h3>
+      ${Object.keys(ag).map(k=>{
+        const p=Math.round(ag[k]/RESEARCH.length*100);
+        return `<div class="mb2"><div class="flex between small mb1"><span>${esc(AGENDA[k].name)}</span><strong>${ag[k]} · ${p}%</strong></div>
+        <div class="progress"><div class="progress-fill" data-pct="${p}"></div></div></div>`;
+      }).join('')}
+      <p class="small muted mb0">Distribution of the ${RESEARCH.length} full-text studies in the repository.</p>
+    </div>
+    <div class="card">
+      <span class="eyebrow">Infographic 03</span>
+      <h3>Measured learning gains</h3>
+      ${IMPACT.filter(i=>i.before!=null&&!i.inverse).slice(0,3).map(i=>`
+        <div class="ba"><div class="ba-box ba-before"><b>${i.before}</b><span>${esc(i.beforeLabel)}</span></div>
+        <div class="ba-arrow">→</div><div class="ba-box ba-after"><b>${i.after}</b><span>${esc(i.afterLabel)}</span></div></div>
+        <p class="small muted" style="margin-top:-.4rem">${esc(i.area)}</p>`).join('')}
+    </div>
+    <div class="card">
+      <span class="eyebrow">Infographic 04</span>
+      <h3>District research participation</h3>
+      <div class="center" style="padding:1rem 0">
+        <div style="font-family:var(--font-display);font-size:3.6rem;font-weight:800;color:var(--maroon);line-height:1">8<span style="font-size:1.6rem;color:var(--text-muted)">/28</span></div>
+        <p class="small muted mb0">schools with completed action research</p>
+      </div>
+      <div class="progress mb1"><div class="progress-fill" data-pct="${Math.round(8/28*100)}"></div></div>
+      <p class="small muted mb0">20 schools have yet to complete a study — the district's capacity-building priority.</p>
+    </div>`;
+  RUP.initProgress();
+
+  document.getElementById('expBib').addEventListener('click',()=>{
+    const rows=[['ID','Citation','Authors','Year','School','Agenda','Type','Link']];
+    RESEARCH.forEach(r=>rows.push([r.id,citationFor(r),r.authors.join('; '),r.year,r.school,AGENDA[r.agenda].name,r.type,driveView(r.driveId)]));
+    RUP.downloadCSV('tboli-east-bibliography.csv',rows);
+  });
+});
+</script>
+</body>
+</html>

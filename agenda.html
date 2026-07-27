@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Agenda | Tboli East District RUP</title>
+<meta name="description" content="DepEd Basic Education Research Agenda themes — Governance, Curriculum and Learning, Human Resource Development, Child Protection — with all related research from Tboli East District.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B1414'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-nav"></div>
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Research Agenda</div>
+    <h1>Research Agenda</h1>
+    <p>Anchored on <strong>DepEd Order No. 39, s. 2016</strong> — the Basic Education Research Agenda. Every study uploaded to this portal is automatically classified against these four themes and three cross-cutting concerns.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="grid g4" id="cards"></div>
+  </div>
+</section>
+
+<section class="bg-alt pattern-fade">
+  <div class="wrap">
+    <span class="eyebrow">Cross-Cutting Themes</span>
+    <h2>Concerns that run through every study</h2>
+    <div class="grid g3 mt2" id="cross"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Automatic Classification</span>
+    <h2>Test the AI classifier</h2>
+    <p class="section-lead">Paste a research title or abstract below. The portal analyses it against the BERA theme signal vocabulary and proposes a classification, extracts keywords, and checks for duplicate titles already in the repository.</p>
+    <div class="grid g2 mt2" style="align-items:start">
+      <div class="card">
+        <div class="field">
+          <label for="txt">Research title or abstract</label>
+          <textarea id="txt" placeholder="e.g. Improving Grade 4 reading comprehension through guided reading sessions at Malugong Central Elementary School"></textarea>
+        </div>
+        <button class="btn btn-primary" id="run">Classify with AI</button>
+        <button class="btn btn-ghost" id="sample">Use a sample</button>
+      </div>
+      <div class="ai-panel" id="out">
+        <span class="ai-badge">Classifier Output</span>
+        <p class="mt1 mb0">Results will appear here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt" id="collections">
+  <div class="wrap">
+    <span class="eyebrow">Collections</span>
+    <h2>All research by agenda theme</h2>
+    <div class="tabs mt2" id="tabs" role="tablist"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const esc=RUP.esc;
+  const ICONS={
+    governance:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',
+    curriculum:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V5a2 2 0 012-2h12a2 2 0 012 2v12M8 7h8M8 11h6"/>',
+    hrd:'<path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9.5 7a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>',
+    child:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'
+  };
+  const counts={}; RESEARCH.forEach(r=>counts[r.agenda]=(counts[r.agenda]||0)+1);
+
+  document.getElementById('cards').innerHTML=Object.values(AGENDA).map(a=>`
+    <a class="agenda-card ${a.cls} reveal" href="#${a.key}" id="${a.key}">
+      <span class="agenda-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[a.key]}</svg></span>
+      <h3>${esc(a.name)}</h3>
+      <p>${esc(a.blurb)}</p>
+      <div class="agenda-tags">${a.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      <span class="agenda-count">${counts[a.key]||0} ${(counts[a.key]||0)===1?'study':'studies'} →</span>
+    </a>`).join('');
+
+  document.getElementById('cross').innerHTML=CROSSCUTTING.map(c=>`
+    <div class="card card-accent">
+      <h3>${esc(c)}</h3>
+      <p class="small muted mb0">A cross-cutting concern under DepEd Order No. 39, s. 2016 — considered within all four agenda themes rather than as a separate category.</p>
+    </div>`).join('');
+
+  /* tabs + panels */
+  const keys=Object.keys(AGENDA);
+  document.getElementById('tabs').innerHTML=keys.map((k,i)=>
+    `<button class="tab${i===0?' active':''}" data-t="${k}" role="tab" aria-selected="${i===0}">${esc(AGENDA[k].name)} (${counts[k]||0})</button>`).join('');
+  document.getElementById('panels').innerHTML=keys.map((k,i)=>{
+    const list=RESEARCH.filter(r=>r.agenda===k);
+    return `<div class="tab-panel${i===0?' active':''}" data-p="${k}">
+      <div class="notice mb2"><strong>${esc(AGENDA[k].name)}:</strong> ${esc(AGENDA[k].blurb)}</div>
+      ${list.length?list.map(r=>`
+        <article class="research-item">
+          <h3><a href="research.html?id=${r.id}">${esc(r.title)}</a></h3>
+          <div class="ri-meta">
+            <span>${esc(r.authors.join(' · '))}</span><span>${esc(r.school)}</span><span>${r.year}</span>
+            <span>${esc(r.gradeLevel)} · ${esc(r.learningArea)}</span>
+          </div>
+          <p class="ri-abstract">${esc(r.abstract)}</p>
+          <div class="ri-foot">
+            <span class="status st-${r.utilization.status.toLowerCase().replace(/ /g,'')}">${esc(r.utilization.status)}</span>
+            <span class="ri-actions">
+              <a class="btn btn-ghost btn-sm" href="research.html?id=${r.id}">Full record</a>
+              <a class="btn btn-primary btn-sm" href="${driveDownload(r.driveId)}" target="_blank" rel="noopener">Download</a>
+            </span>
+          </div>
+        </article>`).join('')
+      :`<div class="empty-state card"><h3>No studies yet in this theme</h3><p>Schools are encouraged to take up research in ${esc(AGENDA[k].name)}.</p></div>`}
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false');});
+    t.classList.add('active'); t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.dataset.p===t.dataset.t));
+  }));
+
+  /* classifier demo */
+  const SAMPLES=[
+    'Improving Grade 4 reading comprehension through guided reading sessions at Malugong Central Elementary School',
+    'Strengthening school-based management through participatory budgeting in a rural integrated school',
+    'Mentoring program for newly hired teachers to improve classroom management competencies',
+    'Reducing bullying incidents through a peer support and learner welfare program in junior high school'
+  ];
+  let si=0;
+  function classify(){
+    const t=document.getElementById('txt').value.trim();
+    const out=document.getElementById('out');
+    if(!t){ out.innerHTML='<span class="ai-badge">Classifier Output</span><p class="mt1 mb0">Please enter a title or abstract first.</p>'; return; }
+    const cats=RUP.categorize(t), kws=RUP.extractKeywords(t,8), dupes=RUP.findDuplicates(t,0.28);
+    const top=cats[0];
+    out.innerHTML=`<span class="ai-badge">Classifier Output</span>
+      <h3 class="mt1" style="margin-bottom:.2rem">${esc(top.score?top.name:'Unclassified')}</h3>
+      <p class="small" style="color:#C9B8A6">Proposed BERA theme · ${top.pct}% signal confidence</p>
+      <div class="ai-out" style="margin-top:.6rem">
+        <strong style="display:block;margin-bottom:.5rem">Theme scores</strong>
+        ${cats.map(c=>`<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem">
+          <span style="flex:0 0 170px;font-size:.83rem">${esc(c.name)}</span>
+          <span style="flex:1;height:7px;background:rgba(255,255,255,.14);border-radius:100px;overflow:hidden">
+            <span style="display:block;height:100%;width:${c.pct}%;background:linear-gradient(90deg,#C9A227,#E8C766)"></span></span>
+          <strong style="font-size:.8rem;width:34px;text-align:right">${c.pct}%</strong>
+        </div>`).join('')}
+        <strong style="display:block;margin:.9rem 0 .4rem">Extracted keywords</strong>
+        ${kws.map(k=>`<span class="kw-pill">${esc(k)}</span>`).join('')}
+        <strong style="display:block;margin:.9rem 0 .4rem">Duplicate check</strong>
+        ${dupes.length
+          ? dupes.map(d=>`<div style="font-size:.83rem;color:#E8C766">⚠ ${Math.round(d.sim*100)}% similar to <a href="research.html?id=${d.r.id}" style="color:var(--gold-light)">${esc(d.r.title.slice(0,64))}…</a></div>`).join('')
+          : '<span style="font-size:.85rem;color:#9FD9B4">✓ No similar title found in the repository.</span>'}
+      </div>`;
+  }
+  document.getElementById('run').addEventListener('click',classify);
+  document.getElementById('sample').addEventListener('click',()=>{
+    document.getElementById('txt').value=SAMPLES[si++%SAMPLES.length]; classify();
+  });
+
+  if(location.hash){
+    const k=location.hash.slice(1);
+    const tab=document.querySelector(`.tab[data-t="${k}"]`);
+    if(tab){ tab.click(); document.getElementById('collections').scrollIntoView({behavior:'smooth'}); }
+  }
+  RUP.initReveal();
+});
+</script>
+</body>
+</html>

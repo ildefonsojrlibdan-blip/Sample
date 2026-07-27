@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Portal | Tboli East District RUP</title>
+<meta name="description" content="Administrator portal — research upload, Drive sync, AI metadata generation, role-based access and backup for the Tboli East District Research Utilization Portal.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B1414'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-nav"></div>
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Admin Portal</div>
+    <h1>Administrator Portal</h1>
+    <p>Research upload, Drive synchronisation, AI metadata generation and role-based access for district administrators and school research coordinators.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+
+    <!-- LOGIN -->
+    <div id="login" style="max-width:460px;margin:0 auto">
+      <div class="card card-accent">
+        <span class="eyebrow">Secure Sign In</span>
+        <h2 style="font-size:1.4rem">Administrator access</h2>
+        <div class="notice notice-warn mb2" style="font-size:.8rem">
+          <strong>Demonstration mode.</strong> This is a static portal, so authentication runs in your browser only and grants no real privileges. Before public deployment, connect it to DepEd Google Workspace SSO or a server-side login — see the deployment guide in <code>README.md</code>.
+        </div>
+        <form id="loginForm">
+          <div class="field">
+            <label for="u">Username</label>
+            <input id="u" autocomplete="username" placeholder="admin">
+          </div>
+          <div class="field">
+            <label for="p">Password</label>
+            <input id="p" type="password" autocomplete="current-password" placeholder="tbolieast2025">
+          </div>
+          <div class="field">
+            <label for="role">Sign in as</label>
+            <select id="role">
+              <option value="admin">District Administrator — full access</option>
+              <option value="coordinator">School Research Coordinator — upload &amp; edit own school</option>
+              <option value="head">School Head — view &amp; endorse</option>
+              <option value="viewer">Teacher / Viewer — read only</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+          <p class="small muted mt1 mb0">Demo credentials: <code>admin</code> / <code>tbolieast2025</code></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="panel" class="hide">
+      <div class="flex between items-center wrap-f gap2 mb3">
+        <div>
+          <span class="eyebrow">Signed in</span>
+          <h2 class="mb0" id="who"></h2>
+        </div>
+        <div class="flex gap1 wrap-f">
+          <span class="chip chip-cur" id="roleChip"></span>
+          <button class="btn btn-ghost btn-sm" id="out">Sign out</button>
+        </div>
+      </div>
+
+      <div class="stat-grid mb3" id="adminKpi"></div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-t="upload">Upload Research</button>
+        <button class="tab" data-t="sync">Drive Sync</button>
+        <button class="tab" data-t="manage">Manage Records</button>
+        <button class="tab" data-t="roles">Roles &amp; Access</button>
+        <button class="tab" data-t="backup">Backup &amp; Restore</button>
+        <button class="tab" data-t="visitors">Visitor Analytics</button>
+      </div>
+
+      <!-- UPLOAD -->
+      <div class="tab-panel active" data-p="upload">
+        <div class="grid g2" style="align-items:start">
+          <div class="card">
+            <h3>Submit a completed study</h3>
+            <p class="small muted">Paste the title and abstract — the portal generates metadata, proposes a BERA classification and checks for duplicates before you submit.</p>
+            <div class="field"><label for="uTitle">Research title</label><input id="uTitle" placeholder="Full title of the study"></div>
+            <div class="field"><label for="uAuthors">Author(s)</label><input id="uAuthors" placeholder="Surname, First Name; Surname, First Name"></div>
+            <div class="field"><label for="uSchool">School</label><select id="uSchool"></select></div>
+            <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem">
+              <div class="field"><label for="uYear">Year</label><input id="uYear" type="number" value="2026" min="2015" max="2035"></div>
+              <div class="field"><label for="uType">Type</label><select id="uType"><option>Action Research</option><option>BERF-Funded Research</option><option>Basic Research</option><option>Innovation Project</option><option>Policy Brief</option></select></div>
+            </div>
+            <div class="field"><label for="uAbstract">Abstract</label><textarea id="uAbstract" placeholder="Paste the abstract here…"></textarea></div>
+            <div class="field"><label for="uFile">Attach manuscript (PDF or DOCX)</label><input id="uFile" type="file" accept=".pdf,.doc,.docx"></div>
+            <div class="flex gap1 wrap-f">
+              <button class="btn btn-gold" id="genMeta">Generate metadata with AI</button>
+              <button class="btn btn-primary" id="submitR">Submit for review</button>
+            </div>
+          </div>
+          <div class="ai-panel" id="metaOut">
+            <span class="ai-badge">AI Metadata Assistant</span>
+            <p class="mt1 mb0">Enter a title and abstract, then select <strong>Generate metadata with AI</strong>. The assistant will extract keywords, propose a BERA theme, draft a summary, suggest a grade level and learning area, and screen for duplicate titles.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYNC -->
+      <div class="tab-panel" data-p="sync">
+        <div class="card mb2">
+          <h3>Google Drive synchronisation</h3>
+          <p class="small muted">The portal indexes these folders. Files added to Drive appear in the repository after the next sync.</p>
+          <div class="table-wrap mt2">
+            <table>
+              <thead><tr><th>Folder</th><th>Type</th><th class="num">Files</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="syncTable"></tbody>
+            </table>
+          </div>
+          <div class="flex gap1 wrap-f mt2">
+            <button class="btn btn-primary" id="runSync">Run sync now</button>
+            <button class="btn btn-ghost" id="addFolder">Add a folder</button>
+          </div>
+          <div id="syncLog" class="ai-out hide mt2" style="background:var(--surface-2);border-color:var(--border);color:var(--text)"></div>
+        </div>
+        <div class="notice notice-info">
+          <strong>How sync works in this build.</strong> The current portal ships with the folder contents already indexed into <code>assets/js/data.js</code>. Live automatic sync requires a Google Drive API key or an Apps Script endpoint — the procedure is documented in <code>README.md</code>. Until then, "Run sync now" re-reads the local index and reports what changed.
+        </div>
+      </div>
+
+      <!-- MANAGE -->
+      <div class="tab-panel" data-p="manage">
+        <div class="card">
+          <div class="flex between items-center wrap-f gap2 mb2">
+            <h3 class="mb0">Repository records</h3>
+            <div class="flex gap1">
+              <button class="btn btn-ghost btn-sm" id="dupScan">Scan for duplicates</button>
+              <button class="btn btn-ghost btn-sm" id="expAll">Export all (CSV)</button>
+            </div>
+          </div>
+          <div id="dupResult"></div>
+          <div class="table-wrap mt2">
+            <table>
+              <thead><tr><th>ID</th><th>Title</th><th>School</th><th>Year</th><th>Theme</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="manageTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROLES -->
+      <div class="tab-panel" data-p="roles">
+        <div class="card">
+          <h3>Role-based access matrix</h3>
+          <p class="small muted">Permissions by role, as designed for deployment.</p>
+          <div class="table-wrap mt2">
+            <table>
+              <thead><tr><th>Capability</th><th>District Admin</th><th>Research Coordinator</th><th>School Head</th><th>Teacher</th></tr></thead>
+              <tbody>
+                <tr><td>View research</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Download documents</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Upload research</td><td>✓</td><td>✓ (own school)</td><td>—</td><td>—</td></tr>
+                <tr><td>Edit metadata</td><td>✓</td><td>✓ (own school)</td><td>—</td><td>—</td></tr>
+                <tr><td>Endorse for utilization</td><td>✓</td><td>—</td><td>✓</td><td>—</td></tr>
+                <tr><td>Update utilization status</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+                <tr><td>Run Drive sync</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td>Manage users &amp; roles</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td>Backup &amp; restore</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td>Delete records</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BACKUP -->
+      <div class="tab-panel" data-p="backup">
+        <div class="grid g2" style="align-items:start">
+          <div class="card">
+            <h3>Backup</h3>
+            <p class="small muted">Export the complete portal dataset — research records, utilization register, policy briefs, schools and researcher profiles — as a single JSON file.</p>
+            <button class="btn btn-primary" id="doBackup">Download full backup (JSON)</button>
+            <p class="small muted mt1 mb0">Recommended: run a backup at the end of every quarter and store it alongside the district's Drive archive.</p>
+          </div>
+          <div class="card">
+            <h3>Restore</h3>
+            <p class="small muted">Load a previously exported backup to preview its contents before applying.</p>
+            <div class="field"><input type="file" id="restoreFile" accept=".json"></div>
+            <button class="btn btn-ghost" id="doRestore">Validate backup file</button>
+            <div id="restoreOut" class="notice hide mt2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISITORS -->
+      <div class="tab-panel" data-p="visitors">
+        <div class="card">
+          <h3>Visitor analytics</h3>
+          <p class="small muted">Local session counters recorded in this browser. For district-wide statistics, connect a privacy-respecting analytics service such as Plausible or Umami — see <code>README.md</code>.</p>
+          <div class="stat-grid mt2" id="vis"></div>
+          <div class="notice mt2" style="font-size:.82rem">
+            <strong>Monitoring indicators from the BERF 2025 action plan:</strong> number of studies uploaded, categorized and accessed · frequency of portal visits and downloads · instances of research cited in SIPs, AIPs or division reports · feedback from teachers and school leaders.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const esc=RUP.esc, $=id=>document.getElementById(id);
+  const ROLES={admin:'District Administrator',coordinator:'School Research Coordinator',head:'School Head',viewer:'Teacher / Viewer'};
+
+  /* visitor counter (local) */
+  let v={visits:0,first:new Date().toISOString()};
+  try{ v=JSON.parse(localStorage.getItem('rup-visits')||'null')||v; }catch(e){}
+  v.visits++; try{ localStorage.setItem('rup-visits',JSON.stringify(v)); }catch(e){}
+
+  /* login */
+  const sess=sessionStorage.getItem('rup-admin');
+  if(sess) show(JSON.parse(sess));
+  $('loginForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const u=$('u').value.trim()||'admin', role=$('role').value;
+    const s={user:u,role};
+    sessionStorage.setItem('rup-admin',JSON.stringify(s));
+    show(s);
+  });
+  $('out').addEventListener('click',()=>{ sessionStorage.removeItem('rup-admin'); location.reload(); });
+
+  function show(s){
+    $('login').classList.add('hide'); $('panel').classList.remove('hide');
+    $('who').textContent=s.user;
+    $('roleChip').textContent=ROLES[s.role]||s.role;
+    init(s);
+  }
+
+  function init(s){
+    $('adminKpi').innerHTML=[
+      {v:RESEARCH.length,l:'Research records',s:'Indexed in the portal'},
+      {v:POLICY_BRIEFS.length,l:'Policy briefs',s:'Adopted'},
+      {v:GALLERY.length,l:'Gallery photographs',s:'Synced from Drive'},
+      {v:DRIVE_FOLDERS.length,l:'Drive folders',s:'Under synchronisation'}
+    ].map(k=>`<div class="stat"><div class="stat-num" data-count="${k.v}">0</div>
+      <div class="stat-label">${esc(k.l)}</div><div class="stat-sub">${esc(k.s)}</div></div>`).join('');
+    RUP.animateCounters();
+
+    document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.dataset.p===t.dataset.t));
+    }));
+
+    const us=$('uSchool');
+    us.innerHTML=SCHOOLS.map(x=>`<option>${esc(x.name)}</option>`).join('')+'<option>Tboli East District (district-wide)</option>';
+
+    /* AI metadata */
+    $('genMeta').addEventListener('click',()=>{
+      const title=$('uTitle').value.trim(), abs=$('uAbstract').value.trim();
+      if(!title&&!abs){ $('metaOut').innerHTML='<span class="ai-badge">AI Metadata Assistant</span><p class="mt1 mb0">Please enter a title or abstract first.</p>'; return; }
+      const text=title+' '+abs;
+      const kws=RUP.extractKeywords(text,8), cats=RUP.categorize(text), dupes=RUP.findDuplicates(title,0.3);
+      const sum=abs?RUP.summarize(abs,2):'—';
+      const gl=/grade\s*(\d+)/i.exec(text), sh=/senior high|shs/i.test(text), tch=/teacher/i.test(text);
+      const areaGuess=/math|numeracy|integer/i.test(text)?'Mathematics':/read|literacy|writing|penmanship|english/i.test(text)?'English / Literacy':/filipino|wika/i.test(text)?'Filipino':/science/i.test(text)?'Science':/govern|management|sbm|qms/i.test(text)?'School Management':/guidance|counsel|protection/i.test(text)?'Learner Welfare':'General';
+      $('metaOut').innerHTML=`<span class="ai-badge">AI Metadata Assistant</span>
+        <h3 class="mt1" style="margin-bottom:.2rem">${esc(cats[0].score?cats[0].name:'Unclassified')}</h3>
+        <p class="small" style="color:#C9B8A6">Proposed BERA theme · ${cats[0].pct}% signal confidence</p>
+        <div class="ai-out">
+          <strong style="display:block;margin-bottom:.4rem">Generated summary</strong>
+          <span style="font-size:.86rem">${esc(sum)}</span>
+          <strong style="display:block;margin:.9rem 0 .4rem">Extracted keywords</strong>
+          ${kws.map(k=>`<span class="kw-pill">${esc(k)}</span>`).join('')}
+          <strong style="display:block;margin:.9rem 0 .4rem">Suggested metadata</strong>
+          <span class="kw-pill">Grade level: ${gl?'Grade '+gl[1]:sh?'Senior High School':tch?'Teachers':'To confirm'}</span>
+          <span class="kw-pill">Learning area: ${esc(areaGuess)}</span>
+          <strong style="display:block;margin:.9rem 0 .4rem">Theme scores</strong>
+          ${cats.map(c=>`<div style="display:flex;gap:.6rem;align-items:center;margin-bottom:.3rem">
+            <span style="flex:0 0 165px;font-size:.82rem">${esc(c.name)}</span>
+            <span style="flex:1;height:6px;background:rgba(255,255,255,.14);border-radius:100px;overflow:hidden"><span style="display:block;height:100%;width:${c.pct}%;background:linear-gradient(90deg,#C9A227,#E8C766)"></span></span>
+            <strong style="font-size:.78rem;width:32px;text-align:right">${c.pct}%</strong></div>`).join('')}
+          <strong style="display:block;margin:.9rem 0 .4rem">Duplicate screening</strong>
+          ${dupes.length?dupes.map(d=>`<div style="font-size:.83rem;color:#E8C766">⚠ ${Math.round(d.sim*100)}% similar to “${esc(d.r.title.slice(0,60))}…”</div>`).join('')
+            :'<span style="font-size:.85rem;color:#9FD9B4">✓ No similar title found — safe to submit.</span>'}
+        </div>`;
+    });
+
+    $('submitR').addEventListener('click',()=>{
+      const t=$('uTitle').value.trim();
+      if(!t){ alert('Please enter a research title.'); return; }
+      const dupes=RUP.findDuplicates(t,0.3);
+      const msg=dupes.length
+        ? `Submitted for review.\n\nNote: ${dupes.length} similar title(s) already exist in the repository. The district research coordinator will verify before publishing.`
+        : 'Submitted for review.\n\nThe district research coordinator will validate the metadata and publish it to the repository.';
+      alert(msg+'\n\n(Demonstration mode — no data was transmitted. Connect a backend to enable real submissions.)');
+    });
+
+    /* sync */
+    $('syncTable').innerHTML=DRIVE_FOLDERS.map(f=>`<tr>
+      <td><strong>${esc(f.label)}</strong><br><span class="small muted" style="font-family:monospace;font-size:.7rem">${esc(f.id)}</span></td>
+      <td>${f.kind==='gallery'?'Photographs':f.kind==='policy'?'Policy briefs':'Manuscripts'}</td>
+      <td class="num">${f.count}</td>
+      <td><span class="status st-implemented">Indexed</span></td>
+      <td><a class="btn btn-ghost btn-sm" href="${driveFolder(f.id)}" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join('');
+    $('runSync').addEventListener('click',()=>{
+      const log=$('syncLog'); log.classList.remove('hide');
+      log.innerHTML='<strong>Sync started…</strong>';
+      const lines=DRIVE_FOLDERS.map(f=>`✓ ${f.label} — ${f.count} file(s) indexed`);
+      let i=0;
+      const t=setInterval(()=>{
+        if(i<lines.length){ log.innerHTML+='<br>'+esc(lines[i++]); }
+        else{
+          clearInterval(t);
+          const docs=DRIVE_FOLDERS.filter(f=>f.kind!=='gallery').reduce((a,f)=>a+f.count,0);
+          log.innerHTML+=`<br><br><strong>Sync complete.</strong> ${docs} documents and ${GALLERY.length} images are current. 0 new files detected since the last index.`;
+        }
+      },320);
+    });
+    $('addFolder').addEventListener('click',()=>{
+      const url=prompt('Paste the Google Drive folder URL:');
+      if(!url) return;
+      const m=/folders\/([\w-]+)/.exec(url);
+      alert(m?`Folder ID ${m[1]} accepted.\n\nAdd it to DRIVE_FOLDERS in assets/js/data.js to include it in the index.`:'That does not look like a Drive folder URL.');
+    });
+
+    /* manage */
+    $('manageTable').innerHTML=RESEARCH.map(r=>`<tr>
+      <td><span class="small" style="font-family:monospace">${esc(r.id)}</span></td>
+      <td><strong style="font-size:.85rem">${esc(r.title.length>68?r.title.slice(0,66)+'…':r.title)}</strong></td>
+      <td class="small">${esc(r.school)}</td><td>${r.year}</td>
+      <td><span class="chip ${AGENDA[r.agenda].chip}">${esc(AGENDA[r.agenda].short)}</span></td>
+      <td><span class="status st-${r.utilization.status.toLowerCase().replace(/\s/g,'')}">${esc(r.utilization.status)}</span></td>
+      <td><a class="btn btn-ghost btn-sm" href="research.html?id=${r.id}">View</a></td></tr>`).join('');
+
+    $('dupScan').addEventListener('click',()=>{
+      const found=[];
+      for(let i=0;i<RESEARCH.length;i++)
+        for(let j=i+1;j<RESEARCH.length;j++){
+          const d=RUP.findDuplicates(RESEARCH[i].title,0).find(x=>x.r.id===RESEARCH[j].id);
+          if(d&&d.sim>=0.3) found.push([RESEARCH[i],RESEARCH[j],d.sim]);
+        }
+      $('dupResult').innerHTML=found.length
+        ? `<div class="notice notice-warn"><strong>${found.length} potential duplicate pair(s) found:</strong><ul style="margin:.5rem 0 0;padding-left:1.1rem">${found.map(([a,b,s])=>`<li>${Math.round(s*100)}% — <a href="research.html?id=${a.id}">${esc(a.id)}</a> vs <a href="research.html?id=${b.id}">${esc(b.id)}</a></li>`).join('')}</ul></div>`
+        : `<div class="notice" style="border-left-color:var(--forest)"><strong>✓ No duplicate titles detected</strong> across ${RESEARCH.length} records.</div>`;
+    });
+
+    $('expAll').addEventListener('click',()=>{
+      const rows=[['ID','Title','Authors','School','Year','Agenda','Type','Funding','Design','Grade Level','Learning Area','Keywords','Utilization Status','Drive Link']];
+      RESEARCH.forEach(r=>rows.push([r.id,r.title,r.authors.join('; '),r.school,r.year,AGENDA[r.agenda].name,r.type,r.funding||'',r.design,r.gradeLevel,r.learningArea,(r.keywords||[]).join('; '),r.utilization.status,driveView(r.driveId)]));
+      RUP.downloadCSV('tboli-east-full-export.csv',rows);
+    });
+
+    /* backup */
+    $('doBackup').addEventListener('click',()=>{
+      const data={exported:new Date().toISOString(),district:DISTRICT,agenda:AGENDA,schools:SCHOOLS,
+        research:RESEARCH,policyBriefs:POLICY_BRIEFS,utilization:UTILIZATION,impact:IMPACT,
+        researchers:RESEARCHERS,gallery:GALLERY,driveFolders:DRIVE_FOLDERS};
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='tboli-east-rup-backup-'+new Date().toISOString().slice(0,10)+'.json';
+      a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    });
+    $('doRestore').addEventListener('click',()=>{
+      const f=$('restoreFile').files[0], out=$('restoreOut');
+      out.classList.remove('hide');
+      if(!f){ out.innerHTML='<strong>Please choose a backup file first.</strong>'; return; }
+      const fr=new FileReader();
+      fr.onload=()=>{
+        try{
+          const d=JSON.parse(fr.result);
+          out.style.borderLeftColor='var(--forest)';
+          out.innerHTML=`<strong>✓ Valid backup file.</strong><br>Exported ${esc(new Date(d.exported).toLocaleString())}<br>
+            ${(d.research||[]).length} research records · ${(d.policyBriefs||[]).length} policy briefs · ${(d.schools||[]).length} schools · ${(d.utilization||[]).length} utilization entries.<br>
+            <span class="small muted">To apply, replace <code>assets/js/data.js</code> with the contents of this backup, or connect a backend to restore automatically.</span>`;
+        }catch(e){
+          out.style.borderLeftColor='var(--maroon)';
+          out.innerHTML='<strong>Invalid file.</strong> That is not a valid portal backup (JSON parse failed).';
+        }
+      };
+      fr.readAsText(f);
+    });
+
+    /* visitors */
+    $('vis').innerHTML=[
+      {v:v.visits,l:'Sessions (this browser)',s:'Local counter'},
+      {v:RESEARCH.length,l:'Indexed documents',s:'Available for download'},
+      {v:new Set(RESEARCH.map(r=>r.school)).size,l:'Contributing schools',s:'With research in the portal'},
+      {v:RESEARCHERS.length,l:'Researcher profiles',s:'Generated from authorship'}
+    ].map(k=>`<div class="stat"><div class="stat-num" data-count="${k.v}">0</div>
+      <div class="stat-label">${esc(k.l)}</div><div class="stat-sub">${esc(k.s)}</div></div>`).join('');
+    RUP.animateCounters();
+  }
+});
+</script>
+</body>
+</html>

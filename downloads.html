@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download Center | Tboli East District RUP</title>
+<meta name="description" content="Research templates, BERF forms, monitoring tools and DepEd research policies for Tboli East District teachers and school heads.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B1414'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-nav"></div>
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Download Center</div>
+    <h1>Download Center</h1>
+    <p>Templates, forms, monitoring tools and the DepEd issuances that govern research in basic education.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="notice notice-info mb3">
+      <strong>How this works.</strong> Items marked <em>Official DepEd issuance</em> link directly to the source document on deped.gov.ph. Items marked <em>District template</em> are generated live by this portal from the formats used in our own completed studies — click to download a ready-to-edit file. Nothing is a dead link.
+    </div>
+
+    <div class="search-bar mb3" style="max-width:520px">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" id="q" placeholder="Search downloads…" aria-label="Search downloads" style="flex:1">
+    </div>
+
+    <div id="cats"></div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="wrap">
+    <span class="eyebrow">Source Documents</span>
+    <h2>Completed research from the district</h2>
+    <p class="section-lead">Every study in the repository, available for direct download. These are the district's own manuscripts — the best models for a first-time researcher.</p>
+    <div class="table-wrap mt2">
+      <table>
+        <caption class="sr-only">Downloadable research documents</caption>
+        <thead><tr><th>Document</th><th>Theme</th><th>Year</th><th>Format</th><th>Action</th></tr></thead>
+        <tbody id="docs"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const esc=RUP.esc;
+
+  /* --- live-generated district templates --- */
+  const TEMPLATES={
+    'Action Research Manuscript Format':()=>`ACTION RESEARCH MANUSCRIPT FORMAT
+Tboli East District — Schools Division of South Cotabato
+Department of Education, Region XII SOCCSKSARGEN
+Anchored on DepEd Order No. 16, s. 2017 (Research Management Guidelines)
+
+===============================================================
+TITLE PAGE
+===============================================================
+Republic of the Philippines
+Department of Education
+Region XII
+Division of South Cotabato
+
+[FULL TITLE OF THE STUDY IN CAPITAL LETTERS]
+
+An Action Research
+Theme: [Teaching and Learning / Child Protection / Human Resource / Governance]
+
+by
+[RESEARCHER NAME], [Position]
+[CO-RESEARCHER NAME], [Position]
+
+[MONTH] [YEAR]
+
+===============================================================
+I. ABSTRACT  (200-300 words)
+===============================================================
+State the problem, method, participants, key findings and the
+recommendation in a single continuous paragraph.
+
+Keywords: [3-5 keywords separated by commas]
+
+===============================================================
+II. CONTEXT AND RATIONALE
+===============================================================
+- Describe the local situation and the observed problem
+- Cite school/district data that evidences the problem
+- Cite relevant literature and DepEd issuances
+- State why the study matters for learners
+
+===============================================================
+III. INNOVATION, INTERVENTION, AND STRATEGY
+===============================================================
+- Name the intervention (use an acronym if helpful)
+- Rationale
+- Objectives
+- Mechanics / activities
+- Monitoring and evaluation plan
+
+===============================================================
+IV. ACTION RESEARCH QUESTIONS
+===============================================================
+1. What is the [level/extent/status] before the intervention?
+2. What is the [level/extent/status] after the intervention?
+3. Is there a significant difference before and after?
+
+===============================================================
+V. ACTION RESEARCH METHODS
+===============================================================
+A. Research Design
+B. Participants and other sources of data
+C. Data Gathering Methods
+D. Data Analysis Techniques
+
+===============================================================
+VI. RESULTS AND DISCUSSION
+===============================================================
+Present each table/figure, then interpret and link to literature.
+
+===============================================================
+VII. CONCLUSIONS
+VIII. RECOMMENDATIONS
+IX. REFLECTION
+X. ACTION PLAN
+   Objective | Activities | Persons Involved | Time Frame
+XI. REFERENCES  (APA 7th edition)
+XII. ANNEXES
+   - Financial Report
+   - Letter/Request to Conduct the Study
+   - Research Instruments
+   - Research Output (Intervention or Innovation)
+   - Photo Documentation
+===============================================================
+`,
+    'Policy Brief Template':()=>`POLICY BRIEF TEMPLATE
+Tboli East District — Schools Division of South Cotabato
+
+Title:
+  [Full title of the study the brief is based on]
+
+Component            | Content
+---------------------|--------------------------------------------
+Background           | Why the issue matters; the local situation
+                     | and the gap the study addressed.
+---------------------|--------------------------------------------
+Findings             | The main results, stated plainly with the
+                     | key figures (means, percentages, themes).
+---------------------|--------------------------------------------
+Conclusions          | What the findings mean for practice.
+---------------------|--------------------------------------------
+Recommendations      | Specific actions for teachers, school heads
+                     | and the division office.
+---------------------|--------------------------------------------
+Policy Developed     | The actual policy statement adopted, written
+                     | as a directive ("Schools shall...").
+---------------------|--------------------------------------------
+
+EXAMPLE — from an adopted district brief:
+"Schools shall institutionalize the development and utilization of
+Printed Strategic Intervention Materials (PSIM) as part of the
+school's intervention and remediation program in Mathematics.
+Teachers are encouraged to design PSIM aligned with the Most
+Essential Learning Competencies (MELCs), and school administrators
+shall allocate resources and provide capacity-building activities
+to support PSIM implementation."
+
+Prepared by: ______________________  Date: ____________
+Noted by: PSDS ____________________
+`,
+    'Research Ethics Clearance Form':()=>`RESEARCH ETHICS CLEARANCE AND INFORMED CONSENT
+Tboli East District — Schools Division of South Cotabato
+
+PART 1. STUDY IDENTIFICATION
+Title of Study: ______________________________________________
+Researcher(s): _______________________________________________
+School / Station: ____________________________________________
+BERA Theme: [ ] Teaching and Learning  [ ] Child Protection
+            [ ] Human Resource         [ ] Governance
+
+PART 2. ETHICS CHECKLIST                              YES   NO
+1. Participation is voluntary                         [ ]   [ ]
+2. Informed consent obtained from participants        [ ]   [ ]
+3. Parental consent obtained (minor participants)     [ ]   [ ]
+4. Assent obtained from child participants            [ ]   [ ]
+5. Participants may withdraw at any time              [ ]   [ ]
+6. Data will be kept confidential and anonymised      [ ]   [ ]
+7. No physical, psychological or social harm          [ ]   [ ]
+8. Data stored securely and disposed of properly      [ ]   [ ]
+9. Findings will be reported honestly and completely  [ ]   [ ]
+10. Compliant with the Data Privacy Act of 2012       [ ]   [ ]
+11. Compliant with DepEd Child Protection Policy
+    (DepEd Order No. 40, s. 2012)                     [ ]   [ ]
+
+PART 3. INFORMED CONSENT STATEMENT
+I have been informed of the purpose, procedures, risks and benefits
+of this study. I understand that my participation is voluntary and
+that I may withdraw at any time without penalty. I understand that
+my responses will be kept confidential and used only for the
+purposes of this research.
+
+Participant Name: ____________________  Signature: ____________
+Parent/Guardian:  ____________________  Signature: ____________
+Date: ____________
+
+PART 4. APPROVAL
+Researcher: _________________________  Date: ____________
+School Head: ________________________  Date: ____________
+PSDS: _______________________________  Date: ____________
+`,
+    'BERF Financial Report Template':()=>`BERF FINANCIAL REPORT,,,,
+Tboli East District — Schools Division of South Cotabato,,,,
+,,,,
+Title of Study:,,,,
+Researcher:,,,,
+Grant Year:,,,,
+Total Grant Amount:,,,,
+,,,,
+Date,Particulars,Category,Amount (PHP),OR/Receipt No.
+,,Supplies,,
+,,Reproduction,,
+,,Transportation,,
+,,Communication,,
+,,Food during data gathering,,
+,,Statistician / Validator fee,,
+,,Others,,
+,,,,
+,,TOTAL DISBURSED,0,
+,,BALANCE,0,
+,,,,
+Prepared by:,,Certified correct by:,,
+Researcher,,School Head,,
+,,,,
+Noted by:,,,,
+PSDS,,,,
+`,
+    'Research Utilization Monitoring Tool':()=>`RESEARCH UTILIZATION MONITORING TOOL,,,,,
+Tboli East District — quarterly SIP/AIP integration check,,,,,
+Adopted from the BERF 2025 action plan,,,,,
+,,,,,
+School:,,Quarter:,,SY:,
+Research Coordinator:,,,,,
+,,,,,
+Research Title,BERA Theme,Year Completed,Cited in SIP/AIP? (Y/N),Utilization Status,Evidence / Remarks
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+UTILIZATION STATUS KEY,,,,,
+Implemented,Running in classrooms or offices with documented activity,,,,
+Ongoing,Implementation started but cycle not yet complete,,,,
+For Scaling,Results justify expansion beyond originating school,,,,
+Institutionalized,Embedded in policy/SIP/AIP with monitoring in place,,,,
+,,,,,
+SUMMARY,,,,,
+Total completed research,,,,,
+Number cited in SIP/AIP,,,,,
+Utilization rate (%),,,,,
+,,,,,
+Accomplished by:,,Validated by:,,,
+Research Coordinator,,School Head / PSDS,,,
+`,
+    'School Research Inventory Checklist':()=>`SCHOOL RESEARCH INVENTORY CHECKLIST,,,,,,
+Tboli East District — used in the BERF 2025 profiling study,,,,,,
+,,,,,,
+School Name:,,School ID:,,,,
+Research Coordinator:,,SY:,,,,
+,,,,,,
+No.,Research Title,Author(s),Theme (T&L/CP/HR/GOV),Status (Ongoing/Completed),Integrated in AIP (Y/N),Uploaded to Portal (Y/N)
+1,,,,,,
+2,,,,,,
+3,,,,,,
+4,,,,,,
+5,,,,,,
+,,,,,,
+TALLY,,,,,,
+Teaching and Learning,,,,,,
+Child Protection,,,,,,
+Human Resource,,,,,,
+Governance,,,,,,
+TOTAL COMPLETED,,,,,,
+TOTAL INTEGRATED IN AIP,,,,,,
+,,,,,,
+Submitted by:,,Noted by:,,,,
+Research Coordinator,,School Head,,,,
+`,
+    'E-TOS Automation Spreadsheet':()=>`ELECTRONIC TABLE OF SPECIFICATIONS (E-TOS),,,,,,,
+District innovation from RUP-2024-010 (Libdan; Reales; Libdan),,,,,,,
+Enter the number of teaching days and total items; item counts compute proportionally.,,,,,,,
+,,,,,,,
+School:,,Subject:,,Quarter:,,Grade Level:,
+Teacher:,,Total Items:,50,,,,
+,,,,,,,
+,,,COGNITIVE LEVEL DISTRIBUTION,,,,
+Content / Competency,No. of Days,% of Time,Remembering (30%),Understanding (30%),Applying (20%),Analyzing (10%),Evaluating/Creating (10%)
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+TOTAL,0,100%,15,15,10,5,5
+,,,,,,,
+FORMULA GUIDE,,,,,,,
+% of Time,= (No. of Days for the topic / Total No. of Days) x 100,,,,,,
+Items per topic,= (% of Time / 100) x Total Items,,,,,,
+Items per cognitive level,= Items per topic x cognitive level weight,,,,,,
+,,,,,,,
+Prepared by:,,Checked by:,,Approved by:,,,
+Teacher,,Master Teacher,,School Head,,,
+`,
+    'DepEd Action Research Proposal Template':()=>`ACTION RESEARCH PROPOSAL APPLICATION FORM
+(Aligned with DepEd Order No. 16, s. 2017 — Annex 1)
+Tboli East District — Schools Division of South Cotabato
+
+===============================================================
+PART I. BASIC INFORMATION
+===============================================================
+Title of the Study:
+Name of Proponent(s):
+Position / Designation:
+School / Office:
+School ID:
+District: Tboli East          Division: South Cotabato
+Region: XII SOCCSKSARGEN
+Contact Number:               Email:
+
+Research Theme (DO 39, s. 2016):
+[ ] Teaching and Learning   [ ] Child Protection
+[ ] Human Resource          [ ] Governance
+Cross-cutting: [ ] Gender and Development  [ ] DRRM  [ ] Inclusive Education
+
+Type: [ ] Action Research   [ ] Basic Research
+Funding: [ ] BERF  [ ] School MOOE  [ ] Personal  [ ] Other: ______
+Total Budget Requested: PHP __________
+Duration: From __________ To __________
+
+===============================================================
+PART II. PROPOSAL NARRATIVE  (maximum 5 pages)
+===============================================================
+1. CONTEXT AND RATIONALE
+2. INNOVATION, INTERVENTION, AND STRATEGY
+3. ACTION RESEARCH QUESTIONS
+4. ACTION RESEARCH METHODS
+   a. Research Design
+   b. Participants / Other Sources of Data
+   c. Data Gathering Methods
+   d. Data Analysis Plan
+   e. Ethical Considerations
+5. ACTION RESEARCH WORK PLAN AND TIMELINES
+6. COST ESTIMATES
+7. PLANS FOR DISSEMINATION AND UTILIZATION
+   (State how findings will be integrated into the SIP/AIP and
+    uploaded to the District Research Utilization Portal.)
+8. REFERENCES
+
+===============================================================
+PART III. ENDORSEMENT
+===============================================================
+Proponent: ____________________  Date: ________
+School Head: __________________  Date: ________
+PSDS: _________________________  Date: ________
+SDO Research Committee Action: [ ] Approved  [ ] Revise  [ ] Denied
+`
+  };
+
+  function makeFile(name){
+    const gen=TEMPLATES[name]; if(!gen) return;
+    const isCsv=/Spreadsheet|Financial Report|Monitoring Tool|Inventory Checklist/.test(name);
+    const content=gen();
+    const blob=new Blob([isCsv?'\ufeff'+content:content],{type:isCsv?'text/csv;charset=utf-8':'text/plain;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=name.replace(/[^\w\s-]/g,'').replace(/\s+/g,'-').toLowerCase()+(isCsv?'.csv':'.txt');
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  }
+
+  const EXT_ICON={PDF:'#B5352C',DOCX:'#2B579A',XLSX:'#1D6F42'};
+  function render(filter=''){
+    const f=filter.toLowerCase();
+    document.getElementById('cats').innerHTML=DOWNLOADS.map(c=>{
+      const items=c.items.filter(i=>!f||(i.name+' '+i.note).toLowerCase().includes(f));
+      if(!items.length) return '';
+      return `<h2 style="font-size:1.35rem;margin-top:2.2rem">${esc(c.cat)}</h2>
+      <div class="grid g2 mt2">${items.map(i=>{
+        const sampleR = i.sample && RESEARCH.find(r=>r.id===i.sample);
+        const sampleB = i.sample && POLICY_BRIEFS.find(b=>b.id===i.sample);
+        const dl = i.official && i.url ? i.url : (sampleR?driveDownload(sampleR.driveId):(sampleB?driveDownload(sampleB.driveId):null));
+        return `<div class="card card-hover">
+          <div class="flex gap2" style="align-items:flex-start">
+            <span style="flex:none;width:44px;height:44px;border-radius:9px;display:grid;place-items:center;background:${EXT_ICON[i.ext]||'#6B1414'};color:#fff;font-size:.66rem;font-weight:800">${esc(i.ext)}</span>
+            <div style="flex:1;min-width:0">
+              <h3 style="font-size:1.02rem;margin-bottom:.25rem">${esc(i.name)}</h3>
+              <p class="small muted mb1">${esc(i.note)}</p>
+              <span class="chip ${i.official?'chip-gov':'chip-cur'}">${i.official?'Official DepEd issuance':'District template'}</span>
+            </div>
+          </div>
+          <div class="flex gap1 wrap-f mt2">
+            ${dl?`<a class="btn btn-primary btn-sm" href="${dl}" target="_blank" rel="noopener">${i.official?'Open on deped.gov.ph ↗':'Download example'}</a>`:''}
+            ${TEMPLATES[i.name]?`<button class="btn ${dl?'btn-ghost':'btn-primary'} btn-sm" data-tpl="${esc(i.name)}">Download blank template</button>`:''}
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    }).join('');
+    document.querySelectorAll('[data-tpl]').forEach(b=>b.addEventListener('click',()=>{
+      makeFile(b.dataset.tpl);
+      const t=b.textContent; b.textContent='Downloaded ✓'; setTimeout(()=>b.textContent=t,1800);
+    }));
+  }
+  render();
+  document.getElementById('q').addEventListener('input',e=>render(e.target.value));
+
+  document.getElementById('docs').innerHTML=RESEARCH.map(r=>`<tr>
+    <td><strong>${esc(r.title)}</strong><br><span class="small muted">${esc(r.authors.join(' · '))}</span></td>
+    <td><span class="chip ${AGENDA[r.agenda].chip}">${esc(AGENDA[r.agenda].short)}</span></td>
+    <td>${r.year}</td>
+    <td>${r.fileType==='pdf'?'PDF':'DOCX'}</td>
+    <td><a class="btn btn-ghost btn-sm" href="${driveDownload(r.driveId)}" target="_blank" rel="noopener">Download</a></td>
+  </tr>`).join('')
+  +POLICY_BRIEFS.map(b=>`<tr>
+    <td><strong>${esc(b.title)}</strong><br><span class="small muted">Policy brief</span></td>
+    <td><span class="chip ${AGENDA[b.agenda].chip}">${esc(AGENDA[b.agenda].short)}</span></td>
+    <td>2025</td><td>DOCX</td>
+    <td><a class="btn btn-ghost btn-sm" href="${driveDownload(b.driveId)}" target="_blank" rel="noopener">Download</a></td>
+  </tr>`).join('');
+});
+</script>
+</body>
+</html>

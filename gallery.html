@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery | Tboli East District RUP</title>
+<meta name="description" content="Photo gallery of research congresses, poster presentations, oral presentations and awarding ceremonies in Tboli East District.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B1414'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-nav"></div>
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Gallery</div>
+    <h1>Gallery</h1>
+    <p>Photographs from the Division Research Congress and district research activities, synced from the district's Google Drive album.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="album-tabs" id="tabs"></div>
+    <div class="gallery-grid" id="grid"></div>
+
+    <h2 class="mt3">Albums awaiting photographs</h2>
+    <p class="section-lead">These albums are configured and ready. Once photographs are added to the district's Drive folder they will appear here automatically.</p>
+    <div class="grid g3 mt2" id="pending"></div>
+  </div>
+</section>
+
+<section class="bg-alt pattern-fade">
+  <div class="wrap">
+    <span class="eyebrow">Cultural Heritage</span>
+    <h2>The landscape and culture of Tboli</h2>
+    <p class="section-lead">Our district takes its identity from Lake Holon, Mt. Melibingoy, and the living traditions of the T'boli people — the dreamweavers of t'nalak.</p>
+    <div class="gallery-grid mt3" id="culture"></div>
+    <div class="notice mt3">
+      <strong>About these images.</strong> The cultural and landscape images on this portal are artistic renderings created for the site, not documentary photographs of specific persons or places. To replace them with official district photography, overwrite the matching files in <code>assets/img/hero/</code> — no code changes are needed.
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  <button class="lb-prev" id="lbPrev" aria-label="Previous image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="lb-next" id="lbNext" aria-label="Next image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+  <div>
+    <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Gallery image — select an image to view">
+    <p class="lb-caption" id="lbCap"></p>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const esc=RUP.esc;
+  const CULTURE=[
+    {src:'assets/img/hero/lake-holon.jpg',album:'Lake Holon',caption:'Lake Holon — the crater lake of Mt. Melibingoy, sacred to the T\u2019boli people.'},
+    {src:'assets/img/hero/mt-melibingoy.jpg',album:'Mt. Melibingoy',caption:'Mt. Melibingoy (Mt. Parker), the highland that shapes our district.'},
+    {src:'assets/img/hero/tnalak.jpg',album:"T'nalak Weaving",caption:'T\u2019nalak — abaca cloth woven from dreams, in maroon, black and ivory.'},
+    {src:'assets/img/hero/dancers.jpg',album:'Cultural Dancers',caption:'T\u2019boli cultural dancers in traditional dress and brass ornaments.'},
+    {src:'assets/img/hero/instruments.jpg',album:'Musical Instruments',caption:'Traditional T\u2019boli instruments — hegelung, brass gongs and bamboo flutes.'},
+    {src:'assets/img/hero/traditional-house.jpg',album:'Traditional Houses',caption:'A traditional T\u2019boli longhouse in the highland village setting.'},
+    {src:'assets/img/hero/tribe.jpg',album:'Indigenous Community',caption:'The T\u2019boli community — keepers of the district\u2019s living heritage.'},
+    {src:'assets/img/hero/researchers.jpg',album:'Teacher Researchers',caption:'Teacher-researchers presenting their findings.'}
+  ];
+
+  const albums=['All',...new Set(GALLERY.map(g=>g.album))];
+  document.getElementById('tabs').innerHTML=albums.map((a,i)=>
+    `<button class="album-tab${i===0?' active':''}" data-a="${esc(a)}">${esc(a)} ${a==='All'?`(${GALLERY.length})`:`(${GALLERY.filter(g=>g.album===a).length})`}</button>`).join('');
+
+  let current=GALLERY.slice();
+  function render(list,host,offset){
+    document.getElementById(host).innerHTML=list.map((g,i)=>`
+      <button class="gal-item" data-set="${host}" data-i="${i}">
+        <img src="${g.src}" alt="${esc(g.caption)}" loading="lazy">
+        <span class="gal-cap"><b>${esc(g.album)}</b>${esc(g.caption)}</span>
+      </button>`).join('');
+  }
+  render(current,'grid');
+  render(CULTURE,'culture');
+
+  document.getElementById('pending').innerHTML=ALBUMS.filter(a=>!a.live).map(a=>`
+    <div class="card"><h3 style="font-size:1.02rem">${esc(a.name)}</h3>
+    <p class="small muted mb1">${esc(a.desc)}</p>
+    <span class="chip chip-neutral">Awaiting upload</span></div>`).join('');
+
+  document.querySelectorAll('.album-tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.album-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    current = t.dataset.a==='All'?GALLERY.slice():GALLERY.filter(g=>g.album===t.dataset.a);
+    render(current,'grid'); bind();
+  }));
+
+  /* lightbox */
+  const lb=document.getElementById('lb'), img=document.getElementById('lbImg'), cap=document.getElementById('lbCap');
+  let set=[], idx=0;
+  function open(list,i){ set=list; idx=i; show(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+  function show(){ const g=set[idx]; img.src=g.src; img.alt=g.caption; cap.textContent=g.caption; }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  function bind(){
+    document.querySelectorAll('.gal-item').forEach(el=>el.addEventListener('click',()=>{
+      open(el.dataset.set==='grid'?current:CULTURE, +el.dataset.i);
+    }));
+  }
+  bind();
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbPrev').addEventListener('click',()=>{ idx=(idx-1+set.length)%set.length; show(); });
+  document.getElementById('lbNext').addEventListener('click',()=>{ idx=(idx+1)%set.length; show(); });
+  lb.addEventListener('click',e=>{ if(e.target===lb) close(); });
+  document.addEventListener('keydown',e=>{
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowLeft') document.getElementById('lbPrev').click();
+    if(e.key==='ArrowRight') document.getElementById('lbNext').click();
+  });
+});
+</script>
+</body>
+</html>

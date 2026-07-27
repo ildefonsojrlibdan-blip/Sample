@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Utilization | Tboli East District RUP</title>
+<meta name="description" content="Research utilization dashboard — evidence of policy formulation, classroom implementation, SIP/AIP integration, LAC sessions and division-level adoption in Tboli East District.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B1414'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-nav"></div>
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Research Utilization</div>
+    <h1>Research Utilization Dashboard</h1>
+    <p>Completing a study is not the finish line. This register tracks what happened <em>next</em> — the policies written, lessons changed, plans revised and trainings run because of research produced in Tboli East District.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="notice notice-warn mb3">
+      <strong>Why this page exists.</strong> The district's BERF 2025 study found that only <strong>4 of 17</strong> completed action research studies (23.5%) had been integrated into an Annual Implementation Plan. Five causes were identified: research treated as compliance only, lack of teacher awareness, misalignment with school priorities, capacity and training gaps, and systemic disconnect between research and planning. This dashboard is the district's mechanism for closing that gap.
+    </div>
+
+    <div class="stat-grid mb3" id="kpi"></div>
+
+    <div class="grid g2 mb3" style="align-items:start">
+      <div class="chart-card">
+        <h3>Utilization status</h3>
+        <p class="chart-sub">Registered studies by stage of adoption.</p>
+        <div class="chart-box" style="height:270px"><canvas id="cStatus"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Utilization channels</h3>
+        <p class="chart-sub">How research findings enter district practice.</p>
+        <div class="chart-box" style="height:270px"><canvas id="cChannel"></canvas></div>
+      </div>
+    </div>
+
+    <div class="flex between items-center wrap-f gap2 mb2">
+      <div>
+        <span class="eyebrow">The Register</span>
+        <h2 class="mb0">Utilization evidence, study by study</h2>
+      </div>
+      <div class="flex gap1 wrap-f">
+        <select id="fStatus" style="width:auto"><option value="">All statuses</option></select>
+        <select id="fChannel" style="width:auto"><option value="">All channels</option></select>
+        <button class="btn btn-ghost btn-sm" id="exp">Export CSV</button>
+      </div>
+    </div>
+    <div id="register"></div>
+  </div>
+</section>
+
+<section class="bg-alt pattern-fade">
+  <div class="wrap">
+    <span class="eyebrow">Status Definitions</span>
+    <h2>What each indicator means</h2>
+    <div class="grid g4 mt2">
+      <div class="card"><span class="status st-implemented">Implemented</span><p class="small muted mt1 mb0">The intervention is running in classrooms or offices, with documented activity.</p></div>
+      <div class="card"><span class="status st-ongoing">Ongoing</span><p class="small muted mt1 mb0">Implementation has begun but the cycle is not yet complete or evaluated.</p></div>
+      <div class="card"><span class="status st-scaling">For Scaling</span><p class="small muted mt1 mb0">Results justify expansion beyond the originating school; endorsement is in progress.</p></div>
+      <div class="card"><span class="status st-institutionalized">Institutionalized</span><p class="small muted mt1 mb0">Embedded in policy, the SIP/AIP or a standing programme, with monitoring in place.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Voices from the Field</span>
+    <h2>What research coordinators told us</h2>
+    <p class="section-lead">Verbatim statements from the qualitative phase of the BERF 2025 study — the evidence base for this portal.</p>
+    <div class="grid g2 mt3" id="quotes"></div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="wrap">
+    <span class="eyebrow">Action Plan</span>
+    <h2>The district's utilization roadmap</h2>
+    <p class="section-lead">Adopted from the BERF 2025 action plan. Each milestone has named accountable officers.</p>
+    <div class="timeline mt3" id="tl"></div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const esc=RUP.esc, P=RUP.PALETTE;
+  RUP.chartDefaults();
+
+  const st={}; UTILIZATION.forEach(u=>st[u.status]=(st[u.status]||0)+1);
+  const chan={}; UTILIZATION.forEach(u=>u.channels.forEach(c=>chan[c]=(chan[c]||0)+1));
+  const inst=st['Institutionalized']||0, impl=st['Implemented']||0;
+  const rate=Math.round((inst+impl)/UTILIZATION.length*100);
+
+  document.getElementById('kpi').innerHTML=[
+    {v:UTILIZATION.length,l:'Studies in the register',s:'With documented utilization',t:'is-maroon'},
+    {v:inst,l:'Institutionalized',s:'Embedded in policy or plans',t:'is-forest'},
+    {v:impl,l:'Implemented',s:'Running in classrooms/offices',t:''},
+    {v:rate,l:'Utilization rate (%)',s:'vs. 23.5% baseline',t:'is-ink'}
+  ].map(k=>`<div class="stat ${k.t}"><div class="stat-num" data-count="${k.v}">0</div>
+    <div class="stat-label">${esc(k.l)}</div><div class="stat-sub">${esc(k.s)}</div></div>`).join('');
+  RUP.animateCounters();
+
+  const order=['Institutionalized','Implemented','For Scaling','Ongoing'];
+  new Chart(document.getElementById('cStatus'),{
+    type:'doughnut',
+    data:{labels:order.filter(o=>st[o]),datasets:[{data:order.filter(o=>st[o]).map(o=>st[o]),
+      backgroundColor:[P.maroon,P.forest,'#2477B0',P.gold],borderWidth:2,borderColor:'rgba(255,255,255,.7)'}]},
+    options:{cutout:'60%',plugins:{legend:{position:'bottom'}}}
+  });
+  const ck=Object.keys(chan).sort((a,b)=>chan[b]-chan[a]);
+  new Chart(document.getElementById('cChannel'),{
+    type:'bar',
+    data:{labels:ck,datasets:[{data:ck.map(k=>chan[k]),backgroundColor:P.maroon,borderRadius:6}]},
+    options:{indexAxis:'y',plugins:{legend:{display:false}},
+      scales:{x:{beginAtZero:true,ticks:{stepSize:1},grid:{color:'rgba(128,128,128,.12)'}},y:{grid:{display:false}}}}
+  });
+
+  [...new Set(UTILIZATION.map(u=>u.status))].forEach(s=>
+    document.getElementById('fStatus').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
+  ck.forEach(c=>document.getElementById('fChannel').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+
+  function render(){
+    const fs=document.getElementById('fStatus').value, fc=document.getElementById('fChannel').value;
+    const list=UTILIZATION.filter(u=>(!fs||u.status===fs)&&(!fc||u.channels.includes(fc)));
+    document.getElementById('register').innerHTML=list.length?list.map(u=>{
+      const r=RESEARCH.find(x=>x.id===u.research);
+      return `<article class="research-item">
+        <div class="flex between wrap-f gap1 mb1" style="align-items:center">
+          <span class="status st-${u.status.toLowerCase().replace(/\s/g,'')}">${esc(u.status)}</span>
+          <span class="small muted">${esc(u.school)}</span>
+        </div>
+        <h3>${r?`<a href="research.html?id=${r.id}">${esc(u.title)}</a>`:esc(u.title)}</h3>
+        <p class="small mb1">${esc(u.detail)}</p>
+        <div class="mb1">${u.channels.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>
+        ${r?`<div class="ri-foot"><span class="small muted">${esc(r.authors.join(' · '))} · ${r.year}</span>
+          <span class="ri-actions"><a class="btn btn-ghost btn-sm" href="research.html?id=${r.id}">Full record</a>
+          <a class="btn btn-primary btn-sm" href="${driveDownload(r.driveId)}" target="_blank" rel="noopener">Download</a></span></div>`:''}
+      </article>`;
+    }).join(''):`<div class="empty-state card"><h3>No entries match those filters</h3></div>`;
+  }
+  document.getElementById('fStatus').addEventListener('change',render);
+  document.getElementById('fChannel').addEventListener('change',render);
+  render();
+
+  document.getElementById('exp').addEventListener('click',()=>{
+    const rows=[['Research ID','Title','School','Status','Channels','Evidence']];
+    UTILIZATION.forEach(u=>rows.push([u.research,u.title,u.school,u.status,u.channels.join('; '),u.detail]));
+    RUP.downloadCSV('tboli-east-utilization.csv',rows);
+  });
+
+  document.getElementById('quotes').innerHTML=TESTIMONIALS.map(t=>`
+    <div class="card"><blockquote class="quote">“${esc(t.quote)}”
+      <cite>${esc(t.who)} · ${esc(t.role)}</cite></blockquote>
+      <p class="small muted mt1 mb0">${esc(t.context)}</p></div>`).join('');
+
+  document.getElementById('tl').innerHTML=CONGRESS_TIMELINE.map(t=>`
+    <div class="tl-item"><div class="tl-date">${esc(t.date)}</div>
+      <h4>${esc(t.title)}</h4><p class="small mb1">${esc(t.desc)}</p>
+      <p class="small muted mb0"><strong>Accountable:</strong> ${esc(t.who)}</p></div>`).join('');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Record | Tboli East District RUP</title>
+<meta name="description" content="Full research record with abstract, findings, PDF preview, citation and utilization evidence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B1414'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-nav"></div>
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / <a href="repository.html">Repository</a> / <span id="crumbId"></span></div>
+    <h1 id="rTitle">Loading…</h1>
+    <p id="rSub"></p>
+  </div>
+</header>
+<section><div class="wrap" id="body"></div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const esc=RUP.esc;
+  const id=new URLSearchParams(location.search).get('id');
+  const r=RESEARCH.find(x=>x.id===id);
+  if(!r){
+    document.getElementById('rTitle').textContent='Research record not found';
+    document.getElementById('body').innerHTML=`<div class="empty-state card"><h3>We couldn't find that record</h3><p>The identifier <code>${esc(id||'—')}</code> is not in the repository.</p><a class="btn btn-primary" href="repository.html">Back to the repository</a></div>`;
+    return;
+  }
+  document.title=r.title.slice(0,60)+' | Tboli East District RUP';
+  document.getElementById('crumbId').textContent=r.id;
+  document.getElementById('rTitle').textContent=r.title;
+  document.getElementById('rSub').innerHTML=`${esc(r.authors.join(' · '))}<br>${esc(r.school)} · ${r.year}${r.month?' ('+esc(r.month)+')':''} · ${esc(r.type)}`;
+
+  const a=AGENDA[r.agenda];
+  const st=r.utilization.status.toLowerCase().replace(/\s/g,'');
+  const recs=RUP.recommend(r.id,3);
+  const autoKw=RUP.extractKeywords(r.title+' '+r.abstract,10);
+  const cat=RUP.categorize(r.title+' '+r.abstract);
+  const dupes=RUP.findDuplicates(r.title).filter(d=>d.r.id!==r.id);
+  const brief=POLICY_BRIEFS.find(b=>b.linked===r.id);
+
+  document.getElementById('body').innerHTML=`
+  <div class="repo-layout">
+    <aside class="filter-panel">
+      <h4>Metadata</h4>
+      <table style="min-width:0;font-size:.82rem">
+        <tbody>
+          <tr><td style="padding:.4rem 0;border:0"><strong>ID</strong></td><td style="padding:.4rem 0;border:0">${esc(r.id)}</td></tr>
+          <tr><td style="padding:.4rem 0"><strong>Year</strong></td><td style="padding:.4rem 0">${r.year}</td></tr>
+          <tr><td style="padding:.4rem 0"><strong>Agenda</strong></td><td style="padding:.4rem 0">${esc(a.name)}</td></tr>
+          <tr><td style="padding:.4rem 0"><strong>Type</strong></td><td style="padding:.4rem 0">${esc(r.type)}</td></tr>
+          <tr><td style="padding:.4rem 0"><strong>Funding</strong></td><td style="padding:.4rem 0">${esc(r.funding||'—')}</td></tr>
+          <tr><td style="padding:.4rem 0"><strong>Design</strong></td><td style="padding:.4rem 0">${esc(r.design)}</td></tr>
+          <tr><td style="padding:.4rem 0"><strong>Grade level</strong></td><td style="padding:.4rem 0">${esc(r.gradeLevel)}</td></tr>
+          <tr><td style="padding:.4rem 0"><strong>Learning area</strong></td><td style="padding:.4rem 0">${esc(r.learningArea)}</td></tr>
+          ${r.language?`<tr><td style="padding:.4rem 0"><strong>Language</strong></td><td style="padding:.4rem 0">${esc(r.language)}</td></tr>`:''}
+          <tr><td style="padding:.4rem 0"><strong>DOI</strong></td><td style="padding:.4rem 0" class="muted">Not yet assigned</td></tr>
+        </tbody>
+      </table>
+      <h4>Actions</h4>
+      <a class="btn btn-primary btn-block btn-sm mb1" href="${driveDownload(r.driveId)}" target="_blank" rel="noopener">Download document</a>
+      <a class="btn btn-ghost btn-block btn-sm mb1" href="${driveView(r.driveId)}" target="_blank" rel="noopener">Open in Google Drive</a>
+      <button class="btn btn-ghost btn-block btn-sm mb1" id="btnCite">Copy citation</button>
+      <button class="btn btn-ghost btn-block btn-sm" onclick="window.print()">Print / Save as PDF</button>
+      <h4>Utilization</h4>
+      <span class="status st-${st}">${esc(r.utilization.status)}</span>
+    </aside>
+
+    <div>
+      <div class="flex gap1 wrap-f mb2">
+        <span class="chip ${a.chip}">${esc(a.name)}</span>
+        <span class="chip chip-neutral">${esc(r.type)}</span>
+        ${r.funding&&r.funding.includes('BERF')?'<span class="chip chip-hrd">BERF-Funded</span>':''}
+        ${r.innovation?'<span class="chip chip-cur">Innovation</span>':''}
+      </div>
+
+      <div class="ai-panel mb3">
+        <span class="ai-badge">AI-Generated Summary</span>
+        <p class="mt1 mb0" style="font-size:.95rem">${esc(RUP.summarize(r.abstract,3))}</p>
+        <div style="margin-top:1rem">
+          <div class="small" style="color:#C9B8A6;margin-bottom:.4rem">AI-extracted keywords</div>
+          ${autoKw.map(k=>`<span class="kw-pill">${esc(k)}</span>`).join('')}
+        </div>
+        <div style="margin-top:1rem">
+          <div class="small" style="color:#C9B8A6;margin-bottom:.4rem">Automatic BERA classification</div>
+          ${cat.filter(c=>c.score>0).map(c=>`<span class="kw-pill">${esc(c.name)} ${c.pct}%</span>`).join('')}
+        </div>
+        ${dupes.length?`<div style="margin-top:1rem"><div class="small" style="color:#E8C766">⚠ Possible duplicate/related title detected: ${dupes.map(d=>`<a href="research.html?id=${d.r.id}" style="color:var(--gold-light)">${esc(d.r.title.slice(0,70))}…</a> (${Math.round(d.sim*100)}% similar)`).join('; ')}</div></div>`:''}
+      </div>
+
+      <div class="card mb2">
+        <h2 style="font-size:1.4rem">Abstract</h2>
+        <p class="mb0">${esc(r.abstract)}</p>
+        <div class="mt2">${(r.keywords||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>
+      </div>
+
+      ${r.findings?`<div class="card mb2">
+        <h2 style="font-size:1.4rem">Key findings</h2>
+        <ul style="padding-left:1.1rem">${r.findings.map(f=>`<li style="margin-bottom:.5rem">${esc(f)}</li>`).join('')}</ul>
+      </div>`:''}
+
+      ${r.stats?`<div class="card mb2">
+        <h2 style="font-size:1.4rem">Before and after</h2>
+        <p class="small muted">${esc(r.stats.scale)} · N = ${r.stats.n}</p>
+        <div class="ba">
+          <div class="ba-box ba-before"><b>${r.stats.pre}</b><span>${esc(r.stats.preLabel)}</span></div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-box ba-after"><b>${r.stats.post}</b><span>${esc(r.stats.postLabel)}</span></div>
+        </div>
+        <div class="chart-box" style="height:230px"><canvas id="baChart"></canvas></div>
+      </div>`:''}
+
+      <div class="card mb2">
+        <h2 style="font-size:1.4rem">Utilization evidence</h2>
+        <p class="small muted">How this study is being used across the district.</p>
+        <ul style="padding-left:1.1rem">${r.utilization.evidence.map(e=>`<li style="margin-bottom:.4rem">${esc(e)}</li>`).join('')}</ul>
+        ${brief?`<div class="notice mt2"><strong>Policy developed:</strong> ${esc(brief.policy)}</div>`:''}
+        ${r.presentation?`<p class="small muted mt2 mb0"><strong>Presented at:</strong> ${esc(r.presentation)}</p>`:''}
+      </div>
+
+      <div class="card mb2">
+        <h2 style="font-size:1.4rem">Document preview</h2>
+        <iframe src="${drivePreview(r.driveId)}" title="Document preview for ${esc(r.title)}" style="width:100%;height:620px;border:1px solid var(--border);border-radius:10px" loading="lazy"></iframe>
+        <p class="small muted mt1 mb0">If the preview does not load, the file may require sign-in. <a href="${driveView(r.driveId)}" target="_blank" rel="noopener">Open it directly in Google Drive ↗</a></p>
+      </div>
+
+      <div class="card mb2">
+        <h2 style="font-size:1.4rem">How to cite</h2>
+        <p style="background:var(--surface-2);padding:1rem;border-radius:9px;border:1px solid var(--border);font-size:.9rem" id="citeText">${esc(citationFor(r))}</p>
+        <button class="btn btn-ghost btn-sm" id="btnCite2">Copy citation</button>
+      </div>
+
+      ${recs.length?`<div class="card">
+        <h2 style="font-size:1.4rem">Recommended for you</h2>
+        <p class="small muted">Generated by content similarity across the repository.</p>
+        ${recs.map(x=>`<div class="lb-row">
+          <span class="lb-rank">${Math.round(Math.min(1,x.score*2.2)*100)}</span>
+          <span class="lb-name"><a href="research.html?id=${x.r.id}">${esc(x.r.title)}</a><br><span class="small muted">${esc(x.r.school)} · ${x.r.year}</span></span>
+        </div>`).join('')}
+      </div>`:''}
+    </div>
+  </div>`;
+
+  function copyCite(btn){
+    navigator.clipboard?.writeText(citationFor(r));
+    const t=btn.textContent; btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent=t,1800);
+  }
+  document.getElementById('btnCite').addEventListener('click',e=>copyCite(e.target));
+  document.getElementById('btnCite2').addEventListener('click',e=>copyCite(e.target));
+
+  if(r.stats){
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
+    s.onload=()=>{
+      RUP.chartDefaults();
+      new Chart(document.getElementById('baChart'),{
+        type:'bar',
+        data:{labels:['Pre-test','Post-test'],datasets:[{
+          data:[r.stats.pre,r.stats.post],
+          backgroundColor:[RUP.PALETTE.maroonSoft,RUP.PALETTE.forest],
+          borderRadius:8,barThickness:74
+        }]},
+        options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+' — '+(c.dataIndex===0?r.stats.preLabel:r.stats.postLabel)}}},
+          scales:{y:{beginAtZero:true,grid:{color:'rgba(128,128,128,.12)'}},x:{grid:{display:false}}}}
+      });
+    };
+    document.head.appendChild(s);
+  }
+});
+</script>
+</body>
+</html>

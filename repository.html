@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Repository | Tboli East District RUP</title>
+<meta name="description" content="Searchable repository of all completed action research, BERF-funded studies and policy briefs in Tboli East District, Schools Division of South Cotabato.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B1414'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-nav"></div>
+
+<main id="main">
+<header class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Research Repository</div>
+    <h1>Research Repository</h1>
+    <p>Every completed action research, BERF-funded study and policy brief in Tboli East District — full text, metadata, citation and download in one place. Synced from the district's Google Drive.</p>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="ai-panel mb3">
+      <div class="flex between wrap-f gap2 items-center">
+        <div style="flex:1;min-width:280px">
+          <span class="ai-badge">AI Search</span>
+          <h3 class="mt1" style="margin-bottom:.3rem">Search every study by meaning, not just words</h3>
+          <p class="small mb0" style="color:#C9B8A6">Query expansion + TF-IDF ranking, computed in your browser.</p>
+        </div>
+        <div style="flex:1.4;min-width:290px">
+          <div class="search-bar">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="q" placeholder="Search titles, authors, abstracts, keywords…" aria-label="Search research" style="flex:1">
+            <button class="btn btn-gold" id="btnSearch">Search</button>
+          </div>
+        </div>
+      </div>
+      <div class="ai-out" id="aiInsight"></div>
+    </div>
+
+    <div class="repo-layout">
+      <!-- FILTERS -->
+      <aside class="filter-panel" aria-label="Filters">
+        <div class="flex between items-center mb1">
+          <strong style="font-size:.95rem">Filters</strong>
+          <button class="btn btn-ghost btn-sm" id="btnClear">Clear</button>
+        </div>
+        <h4>Research Agenda</h4>
+        <select id="fAgenda" aria-label="Filter by research agenda"><option value="">All themes</option></select>
+        <h4>School</h4>
+        <select id="fSchool" aria-label="Filter by school"><option value="">All schools</option></select>
+        <h4>Year</h4>
+        <select id="fYear" aria-label="Filter by year"><option value="">All years</option></select>
+        <h4>Author</h4>
+        <select id="fAuthor" aria-label="Filter by author"><option value="">All authors</option></select>
+        <h4>Grade Level</h4>
+        <select id="fGrade" aria-label="Filter by grade level"><option value="">All grade levels</option></select>
+        <h4>Learning Area</h4>
+        <select id="fArea" aria-label="Filter by learning area"><option value="">All learning areas</option></select>
+        <h4>Research Type</h4>
+        <select id="fType" aria-label="Filter by research type"><option value="">All types</option></select>
+        <h4>Utilization Status</h4>
+        <select id="fStatus" aria-label="Filter by utilization status"><option value="">Any status</option></select>
+        <h4>Keyword</h4>
+        <select id="fKeyword" aria-label="Filter by keyword"><option value="">All keywords</option></select>
+        <div class="mt2">
+          <button class="btn btn-ghost btn-block btn-sm" id="btnExport">Export results (CSV)</button>
+        </div>
+        <div class="notice mt2" style="font-size:.78rem">
+          Source folders synced: <strong id="folderCount"></strong> Drive folders · <strong id="docCount"></strong> documents.
+          <a href="#sources">See sources</a>
+        </div>
+      </aside>
+
+      <!-- RESULTS -->
+      <div>
+        <div class="flex between items-center wrap-f gap2 mb2">
+          <p class="mb0 small muted" id="resultCount"></p>
+          <div class="flex gap1 items-center">
+            <label for="sort" class="mb0 small" style="white-space:nowrap">Sort by</label>
+            <select id="sort" style="width:auto">
+              <option value="relevance">Relevance</option>
+              <option value="year-desc">Year (newest)</option>
+              <option value="year-asc">Year (oldest)</option>
+              <option value="title">Title (A–Z)</option>
+              <option value="school">School</option>
+            </select>
+          </div>
+        </div>
+        <div id="results"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt" id="sources">
+  <div class="wrap">
+    <span class="eyebrow">Data Sources</span>
+    <h2>Google Drive synchronisation</h2>
+    <p class="section-lead">This repository indexes the district's official Drive folders. Each record links back to the live file, so the source of truth stays with the district.</p>
+    <div class="table-wrap mt2">
+      <table>
+        <caption class="sr-only">Synced Google Drive folders</caption>
+        <thead><tr><th>Folder</th><th>Contents</th><th class="num">Files</th><th>Link</th></tr></thead>
+        <tbody id="folderTable"></tbody>
+      </table>
+    </div>
+    <p class="small muted mt2">Last indexed: <span id="syncDate"></span>. To refresh, a school research coordinator uploads to the relevant Drive folder and the district administrator re-runs the sync from the <a href="admin.html">Admin Portal</a>.</p>
+  </div>
+</section>
+</main>
+
+<!-- Quick-view modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <h3 id="mTitle"></h3>
+      <button class="icon-btn" id="mClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-foot" id="mFoot"></div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const esc=RUP.esc, $=id=>document.getElementById(id);
+  let query='', sortBy='relevance';
+
+  /* ---- populate filters ---- */
+  const uniq=(arr)=>[...new Set(arr.filter(Boolean))].sort();
+  function fill(sel,items){ $(sel).insertAdjacentHTML('beforeend',items.map(i=>`<option value="${esc(i)}">${esc(i)}</option>`).join('')); }
+  fill('fAgenda',Object.values(AGENDA).map(a=>a.name));
+  fill('fSchool',uniq(RESEARCH.map(r=>r.school)));
+  fill('fYear',uniq(RESEARCH.map(r=>String(r.year))).reverse());
+  fill('fAuthor',uniq(RESEARCH.flatMap(r=>r.authors.map(a=>a.split(',')[0].trim()))));
+  fill('fGrade',uniq(RESEARCH.map(r=>r.gradeLevel)));
+  fill('fArea',uniq(RESEARCH.map(r=>r.learningArea)));
+  fill('fType',uniq(RESEARCH.map(r=>r.type)));
+  fill('fStatus',uniq(RESEARCH.map(r=>r.utilization.status)));
+  fill('fKeyword',uniq(RESEARCH.flatMap(r=>r.keywords||[])));
+
+  $('folderCount').textContent=DRIVE_FOLDERS.length;
+  $('docCount').textContent=DRIVE_FOLDERS.filter(f=>f.kind!=='gallery').reduce((a,f)=>a+f.count,0);
+  $('syncDate').textContent=new Date().toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'});
+  $('folderTable').innerHTML=DRIVE_FOLDERS.map(f=>`<tr>
+    <td><strong>${esc(f.label)}</strong></td>
+    <td>${f.kind==='gallery'?'Photographs':f.kind==='policy'?'Policy briefs':'Research manuscripts'}</td>
+    <td class="num">${f.count}</td>
+    <td><a href="${driveFolder(f.id)}" target="_blank" rel="noopener">Open in Drive ↗</a></td></tr>`).join('');
+
+  /* ---- filtering ---- */
+  function currentFilters(){
+    return {
+      agenda:$('fAgenda').value, school:$('fSchool').value, year:$('fYear').value,
+      author:$('fAuthor').value, grade:$('fGrade').value, area:$('fArea').value,
+      type:$('fType').value, status:$('fStatus').value, keyword:$('fKeyword').value
+    };
+  }
+  function apply(){
+    const f=currentFilters();
+    let list;
+    if(query){
+      const hits=RUP.aiSearch(query,100);
+      list=hits.map(h=>({...h.r,_score:h.score}));
+    } else {
+      list=RESEARCH.map(r=>({...r,_score:0}));
+    }
+    list=list.filter(r=>{
+      if(f.agenda && AGENDA[r.agenda].name!==f.agenda) return false;
+      if(f.school && r.school!==f.school) return false;
+      if(f.year && String(r.year)!==f.year) return false;
+      if(f.author && !r.authors.some(a=>a.split(',')[0].trim()===f.author)) return false;
+      if(f.grade && r.gradeLevel!==f.grade) return false;
+      if(f.area && r.learningArea!==f.area) return false;
+      if(f.type && r.type!==f.type) return false;
+      if(f.status && r.utilization.status!==f.status) return false;
+      if(f.keyword && !(r.keywords||[]).includes(f.keyword)) return false;
+      return true;
+    });
+    if(sortBy==='year-desc') list.sort((a,b)=>b.year-a.year);
+    else if(sortBy==='year-asc') list.sort((a,b)=>a.year-b.year);
+    else if(sortBy==='title') list.sort((a,b)=>a.title.localeCompare(b.title));
+    else if(sortBy==='school') list.sort((a,b)=>a.school.localeCompare(b.school));
+    else if(!query) list.sort((a,b)=>b.year-a.year);
+    render(list);
+  }
+
+  function render(list){
+    $('resultCount').innerHTML=`<strong>${list.length}</strong> of ${RESEARCH.length} studies${query?` matching “${esc(query)}”`:''}`;
+    if(!list.length){
+      $('results').innerHTML=`<div class="empty-state card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <h3>No studies match those filters</h3>
+        <p>Try clearing a filter or searching a broader term.</p>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('btnClear').click()">Clear all filters</button>
+      </div>`; return;
+    }
+    $('results').innerHTML=list.map(r=>{
+      const a=AGENDA[r.agenda];
+      const st=r.utilization.status.toLowerCase().replace(/\s/g,'');
+      return `<article class="research-item">
+        <div class="flex gap1 wrap-f mb1" style="align-items:center">
+          <span class="chip ${a.chip}">${esc(a.name)}</span>
+          <span class="chip chip-neutral">${esc(r.type)}</span>
+          ${r.innovation?'<span class="chip chip-hrd">Innovation</span>':''}
+          ${r._score>0?`<span class="match-score">${Math.round(Math.min(1,r._score*2.6)*100)}% match</span>`:''}
+        </div>
+        <h3><a href="research.html?id=${r.id}">${esc(r.title)}</a></h3>
+        <div class="ri-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>${esc(r.authors.join(' · '))}</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg>${esc(r.school)}</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${r.year}</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V5a2 2 0 012-2h12a2 2 0 012 2v12"/></svg>${esc(r.gradeLevel)} · ${esc(r.learningArea)}</span>
+        </div>
+        <p class="ri-abstract">${esc(r.abstract)}</p>
+        <div class="mb1">${(r.keywords||[]).slice(0,6).map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>
+        <div class="ri-foot">
+          <span class="status st-${st}">${esc(r.utilization.status)}</span>
+          <span class="ri-actions">
+            <button class="btn btn-ghost btn-sm" data-quick="${r.id}">Quick view</button>
+            <a class="btn btn-ghost btn-sm" href="research.html?id=${r.id}">Full record</a>
+            <a class="btn btn-primary btn-sm" href="${driveDownload(r.driveId)}" target="_blank" rel="noopener">Download</a>
+          </span>
+        </div>
+      </article>`;
+    }).join('');
+    document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.quick)));
+  }
+
+  /* ---- quick view modal ---- */
+  const modal=$('modal');
+  function openModal(id){
+    const r=RESEARCH.find(x=>x.id===id); if(!r) return;
+    $('mTitle').textContent=r.title;
+    const recs=RUP.recommend(r.id,3);
+    $('mBody').innerHTML=`
+      <div class="flex gap1 wrap-f mb2">
+        <span class="chip ${AGENDA[r.agenda].chip}">${esc(AGENDA[r.agenda].name)}</span>
+        <span class="chip chip-neutral">${esc(r.type)}</span>
+        <span class="status st-${r.utilization.status.toLowerCase().replace(/\s/g,'')}">${esc(r.utilization.status)}</span>
+      </div>
+      <p class="small muted"><strong>${esc(r.authors.join(' · '))}</strong><br>${esc(r.school)} · ${r.year} · ${esc(r.design)}</p>
+      <h4>AI summary</h4>
+      <p class="small">${esc(RUP.summarize(r.abstract,3))}</p>
+      <h4>Abstract</h4>
+      <p class="small muted">${esc(r.abstract)}</p>
+      ${r.findings?`<h4>Key findings</h4><ul class="small muted">${r.findings.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+      <h4>Keywords</h4><div>${(r.keywords||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>
+      <h4>Citation</h4>
+      <p class="small" style="background:var(--surface-2);padding:.8rem;border-radius:8px;border:1px solid var(--border)">${esc(citationFor(r))}</p>
+      ${recs.length?`<h4>Related research</h4><ul class="small">${recs.map(x=>`<li><a href="research.html?id=${x.r.id}">${esc(x.r.title)}</a></li>`).join('')}</ul>`:''}
+      <h4>Document preview</h4>
+      <iframe src="${drivePreview(r.driveId)}" title="Document preview" style="width:100%;height:420px;border:1px solid var(--border);border-radius:8px" loading="lazy"></iframe>`;
+    $('mFoot').innerHTML=`
+      <button class="btn btn-ghost btn-sm" id="mCite">Copy citation</button>
+      <a class="btn btn-ghost btn-sm" href="research.html?id=${r.id}">Full record</a>
+      <a class="btn btn-primary btn-sm" href="${driveDownload(r.driveId)}" target="_blank" rel="noopener">Download</a>`;
+    $('mCite').addEventListener('click',e=>{
+      navigator.clipboard?.writeText(citationFor(r)); e.target.textContent='Copied ✓';
+      setTimeout(()=>e.target.textContent='Copy citation',1800);
+    });
+    modal.classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function closeModal(){ modal.classList.remove('open'); document.body.style.overflow=''; }
+  $('mClose').addEventListener('click',closeModal);
+  modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+  /* ---- AI insight panel ---- */
+  function insight(){
+    if(!query){ $('aiInsight').innerHTML=''; return; }
+    const kws=RUP.extractKeywords(query,5);
+    const cat=RUP.categorize(query)[0];
+    $('aiInsight').innerHTML=`<strong>AI interpretation</strong> · likely agenda theme:
+      <span class="kw-pill">${esc(cat.name)}</span> ${cat.pct}% confidence<br>
+      <span style="font-size:.82rem;color:#C9B8A6">Extracted terms:</span> ${kws.map(k=>`<span class="kw-pill">${esc(k)}</span>`).join('')}`;
+  }
+
+  /* ---- events ---- */
+  ['fAgenda','fSchool','fYear','fAuthor','fGrade','fArea','fType','fStatus','fKeyword'].forEach(id=>$(id).addEventListener('change',apply));
+  $('sort').addEventListener('change',e=>{ sortBy=e.target.value; apply(); });
+  function doSearch(){ query=$('q').value.trim(); insight(); apply(); }
+  $('btnSearch').addEventListener('click',doSearch);
+  $('q').addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(); });
+  $('q').addEventListener('input',()=>{ if(!$('q').value.trim()&&query){ query=''; insight(); apply(); } });
+  $('btnClear').addEventListener('click',()=>{
+    ['fAgenda','fSchool','fYear','fAuthor','fGrade','fArea','fType','fStatus','fKeyword'].forEach(id=>$(id).value='');
+    $('q').value=''; query=''; insight(); apply();
+  });
+  $('btnExport').addEventListener('click',()=>{
+    const rows=[['ID','Title','Authors','School','Year','Agenda','Type','Grade Level','Learning Area','Design','Utilization Status','Keywords','Citation','Drive Link']];
+    document.querySelectorAll('.research-item h3 a').forEach(a=>{
+      const id=a.href.split('id=')[1]; const r=RESEARCH.find(x=>x.id===id); if(!r) return;
+      rows.push([r.id,r.title,r.authors.join('; '),r.school,r.year,AGENDA[r.agenda].name,r.type,r.gradeLevel,r.learningArea,r.design,r.utilization.status,(r.keywords||[]).join('; '),citationFor(r),driveView(r.driveId)]);
+    });
+    RUP.downloadCSV('tboli-east-research-'+new Date().toISOString().slice(0,10)+'.csv',rows);
+  });
+
+  /* deep-link ?agenda= or ?q= */
+  const p=new URLSearchParams(location.search);
+  if(p.get('agenda')&&AGENDA[p.get('agenda')]) $('fAgenda').value=AGENDA[p.get('agenda')].name;
+  if(p.get('school')) $('fSchool').value=p.get('school');
+  if(p.get('q')){ $('q').value=p.get('q'); query=p.get('q'); insight(); }
+  apply();
+});
+</script>
+</body>
+</html>
